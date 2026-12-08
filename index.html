@@ -46,7 +46,7 @@ small{font-size:12px}
 #bn2{width:100%}
 #top{text-align:center;padding:20px 0 4px}
 #top .logo{display:inline-flex;align-items:center;gap:12px}
-#top h1{font:300 clamp(40px,5.5vw,60px)/1 "Bitcount Single",ui-monospace,monospace;letter-spacing:-.06em;margin:0;color:var(--tx);transition:color .35s ease;cursor:default}#top h1:hover{color:#A78BFA}
+#side h1{font:300 44px/1 "Bitcount Single",ui-monospace,monospace;letter-spacing:-.06em;margin:0 0 2px;text-align:left;color:var(--tx);transition:color .35s ease;cursor:default}#side h1:hover{color:#A78BFA}.tg{margin:0 0 16px;font-size:13px;color:var(--tx);opacity:.85}
 #top p{margin:8px 0 0;color:var(--mu);font-size:14px;letter-spacing:.06em}
 #nav{display:flex;gap:6px;overflow-x:auto;margin:8px 0 10px;padding-bottom:2px}
 #nav button{flex:0 0 auto;padding:8px 12px}
@@ -63,7 +63,7 @@ select{max-width:100%;min-width:0;text-overflow:ellipsis}
 .app{display:flex;flex-direction:column}
 @media(max-width:899px){.app{max-width:680px}}
 @media(min-width:900px){body{font-size:16px}
-.app{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:12px 24px 32px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px 24px 32px}
 #side{display:block;position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
 #nav{flex-direction:column;overflow:visible;margin:0}
 #nav button{width:100%;text-align:left;padding:10px 12px}
@@ -115,12 +115,14 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18)}input[type=r
 #tol .ab{max-width:none;margin-bottom:10px}
 #tol input[type=range]{width:100%}
 input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#cmp[hidden]{display:none}
+#fbp .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}#fe{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}#ft,#fgo{width:100%}
 </style></head>
 <body>
-<header id="top"><h1>notch</h1></header>
 <div class="app">
 <aside id="side">
-<nav id="nav"><span class="ng">Training</span><button class="seg on" id="t1">Frequency</button><button class="seg" id="t5">Bandwidth</button><button class="seg" id="t6">Terms</button><span class="ng">Explore</span><button class="seg" id="t2">Learn</button><button class="seg" id="t3">Labels</button><button class="seg" id="t4">Stats</button></nav>
+<h1>notch</h1><p class="tg">EQ Ear Training</p>
+<nav id="nav"><span class="ng">Training</span><button class="seg on" id="t1">Frequency</button><button class="seg" id="t5">Bandwidth</button><button class="seg" id="t6">Terms</button><button class="seg" id="t7">Feedback Simulator</button><span class="ng">Explore</span><button class="seg" id="t2">Learn</button><button class="seg" id="t3">Labels</button><button class="seg" id="t4">Stats</button></nav>
 <section class="card" id="ac"><div class="srcrow"><button class="pri" id="pp">Play</button>
 <button class="up" id="rf" title="Upload your own audio" aria-label="Upload your own audio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="uf">Upload</span></button><input type="file" id="fi" accept="audio/*" hidden>
 <select id="src" aria-label="Source"><option value="pink">Pink noise</option><option value="file" hidden></option></select>
@@ -131,6 +133,13 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 <section class="card" id="gc"><canvas id="cv"></canvas><div id="qf" hidden><input type="range" id="qs" min=".3" max="8" step=".05" aria-label="Width (Q)"><b id="qv"></b></div><p class="mu" id="hint"></p><div class="rb" id="rb" hidden><span id="rl"></span><button class="ghost" id="rr">Full range</button></div></section>
 <div id="rt">
 <section class="card" id="cmp"><span class="cl">Compare</span><div class="ab"><button class="seg ic" id="a1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/></svg>A · Flat</button><button class="seg ic on" id="a2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 5-6 7 0s4 6 7 0 3-3 4-3"/></svg>B · EQ</button></div></section>
+<section class="card" id="fbp" hidden>
+<div class="th"><span class="cl">Your estimate</span><b id="fe">–</b></div>
+<button class="pri ic" id="ft"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Play tone</button>
+<div class="ab" style="max-width:none;margin:10px 0"><button class="seg" id="fl1">◀ −⅓ octave</button><button class="seg" id="fl2">+⅓ octave ▶</button></div>
+<p class="mu" id="fh">Listen as often as you like, then tap or drag on the spectrum to place your estimate.</p>
+<div id="ff" aria-live="polite" style="min-height:44px;margin:8px 0"></div>
+<button class="pri" id="fgo">Submit estimate</button><p class="mu" id="fs"></p></section>
 <section class="card" id="tol"><div class="th"><span class="cl">Octave tolerance</span><b id="tv"></b></div>
 <div class="ab"><button class="seg on" id="tma">Automatic<small>Set by Levels</small></button><button class="seg" id="tmm">Manual<small>You choose</small></button></div>
 <input type="range" id="ts" min=".1" max="2" step=".05" aria-label="Octave tolerance"><p class="mu" id="tn"></p></section>
@@ -167,9 +176,11 @@ const LV=[0,
 {g:[9,12],q:1,t:1},{g:[7,10],q:1.2,t:.7},{g:[6,8],q:1.4,t:.5},{g:[4,6],q:1.6,t:.4},{g:[3,5],q:2,t:.3},{g:[2,4],q:2.5,t:.25},{g:[1.5,3],q:3,t:.2}];
 LV.forEach((l,i)=>{if(i)l.gr=i>3?1:0});
 const fmt=f=>f>=1000?(f/1000).toFixed(f>=10000?1:2).replace(/\.?0+$/,'')+' kHz':Math.round(f)+' Hz';
+const rd=n=>n+(n==1?' round':' rounds');
 const fo=t=>(+t.toFixed(2)).toString();
 const ocB=(f,r)=>f<r.lo?Math.log2(r.lo/f):f>=r.hi?Math.log2(f/r.hi):0;
-const tol=()=>S.tm=='m'?S.tv:LV[S.lv].t;
+const FT=[0,1,.8,.65,.5,.4,.33,.25,.2,.16,.12];
+const tol=()=>S.tm=='m'?S.tv:mode=='fb'?FT[S.fl||1]:LV[S.lv].t;
 const catOf=f=>{const i=CATS.findIndex(c=>f<c.hi);return i<0?6:i};
 const FMIN=40,FMAX=12000;
 const ovl=c=>Math.min(c.hi,S.fr[1])/Math.max(c.lo,S.fr[0])>1.15;
@@ -196,7 +207,7 @@ function stop(){if(src){try{src.stop()}catch(e){}src=null}playing=false;ui()}
 
 /* state */
 let mode='train',ab='B',TQ=null,LN=null,dir=null,cs=null,gx=null,rev=false;
-const act=()=>mode=='learn'?LN:mode=='bw'?BW:mode=='term'?TM:TQ;
+const act=()=>mode=='learn'?LN:mode=='bw'?BW:mode=='term'?TM:mode=='fb'?FB:TQ;
 function applyEQ(){const t=AC.currentTime,c=act(),g=c&&ab=='B'?c.g:0;
 eq.frequency.setTargetAtTime(c?c.f:1000,t,.01);eq.Q.setTargetAtTime(c?c.q:1,t,.01);eq.gain.setTargetAtTime(g,t,.02);
 mg.gain.setTargetAtTime(1,t,.02)}
@@ -221,7 +232,7 @@ function maybeSubmit(){if(mode!='train'||rev||!TQ)return;if(dir!=null&&(LV[S.lv]
 function pickCat(p){const w=p.map(i=>{const s=stat(f=>catOf(f)==i);return s.n<3?1:1.2-s.p});let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let j=0;j<p.length;j++){r-=w[j];if(r<=0)return p[j]}return p[0]}
 function renderStats(){const rows=[...CATS.map((c,i)=>({n:c.n,r:c,s:stat(f=>catOf(f)==i)}))];
 const rk=rows.filter(x=>x.s.n>=5).sort((a,b)=>b.s.p-a.s.p),pc=a=>a.length?Math.round(a.reduce((x,h)=>x+h.d,0)/a.length*100)+'%':'–',P=x=>Math.round(x.s.p*100)+'%';
-$('sm').innerHTML=S.h.length<10?'Answer at least 10 rounds to see patterns.':(rk.length>1?`<b class="ok">Strongest:</b> ${esc(rk[0].n)} (${P(rk[0])})<br><b class="bad">Weakest:</b> ${esc(rk[rk.length-1].n)} (${P(rk[rk.length-1])})<br>`:'Each range needs 5 rounds before it is ranked.<br>')+`Boost vs cut direction: ${pc(S.h.filter(h=>h.g>0))} / ${pc(S.h.filter(h=>h.g<0))}`+(S.tn?`<br>Terms quiz: ${Math.round(S.tk/S.tn*100)}% over ${S.tn} rounds`:'');
+$('sm').innerHTML=S.h.length<10?'Answer at least 10 rounds to see patterns.':(rk.length>1?`<b class="ok">Strongest:</b> ${esc(rk[0].n)} (${P(rk[0])})<br><b class="bad">Weakest:</b> ${esc(rk[rk.length-1].n)} (${P(rk[rk.length-1])})<br>`:'Each range needs 5 rounds before it is ranked.<br>')+`Boost vs cut direction: ${pc(S.h.filter(h=>h.g>0))} / ${pc(S.h.filter(h=>h.g<0))}`; $('sm').innerHTML+=(S.fn?`<br>Feedback simulator: ${Math.round(S.fk/S.fn*100)}% over ${rd(S.fn)}`:'')+(S.tn?`<br>Terms quiz: ${Math.round(S.tk/S.tn*100)}% over ${rd(S.tn)}`:'');
 $('sr').innerHTML=rows.map(x=>{const s=x.s,col=s.n<5?'var(--mu)':s.p>=.8?'var(--ok)':s.p<.5?'var(--bad)':'var(--bl)';
 return `<div class="sr"><span>${esc(x.n)}<br><small style="color:var(--mu)">${fmt(x.r.lo)}–${fmt(x.r.hi)}</small></span><div><div class="bar"><i style="width:${Math.round(s.p*100)}%;background:${col}"></i></div><small style="color:var(--mu)">${s.n?`${s.k}/${s.n} right`+(s.e!=null?`, avg ${s.e.toFixed(2)} oct off`:'')+(s.top&&s.p<.8?`, often heard as ${s.top}`:''):'No rounds yet'}</small></div><b>${s.n?P(x):'–'}</b></div>`}).join('')}
 /* library */
@@ -241,7 +252,7 @@ function newBW(){const L=BL[S.wl||1];BW={f:Math.exp(rnd(Math.log(S.fr[0]),Math.l
 $('bq').innerHTML=`<b>${BW.g>0?'Boost':'Cut'} of ${BW.g>0?'+':''}${BW.g} dB at ${fmt(BW.f)}.</b> How wide is it?`;
 $('bo').innerHTML=BW.o.map((q,i)=>`<button class="seg" data-q="${q}">Q ${q}<small>${oct(q)} oct${i==0?' · widest':i==BW.o.length-1?' · narrowest':''}</small></button>`).join('');
 $('bf').innerHTML='';$('bn2').hidden=true;bwStat();applyEQ();ui();draw()}
-function bwStat(){$('bt').textContent=`Level ${S.wl||1}/5 · streak ${S.ws||0}/3 · `+(S.wn?Math.round(S.wk/S.wn*100)+'% over '+S.wn+' rounds':'no rounds yet')}
+function bwStat(){$('bt').textContent=`Level ${S.wl||1}/5 · streak ${S.ws||0}/3 · `+(S.wn?Math.round(S.wk/S.wn*100)+'% over '+rd(S.wn):'no rounds yet')}
 $('bo').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||rev||!BW)return;const p=+b.dataset.q,ok=p==BW.q;BW.pk=p;rev=true;S.wn=(S.wn||0)+1;let msg='';
 if(ok){S.wk=(S.wk||0)+1;S.ws=(S.ws||0)+1;S.wm=0;if(S.ws>=3&&(S.wl||1)<5){S.wl=(S.wl||1)+1;S.ws=0;msg=' Level up: now level '+S.wl+'.'}}
 else{S.ws=0;S.wm=(S.wm||0)+1;if(S.wm>=2&&(S.wl||1)>1){S.wl--;S.wm=0;msg=' Moving to level '+S.wl+' for a little extra practice.'}}
@@ -249,16 +260,31 @@ save();if(ok)cheer(msg.includes('Level up'));document.querySelectorAll('#bo .seg
 $('bf').innerHTML=`<b class="${ok?'ok':'nt'}">${ok?'Correct!':'Good try.'}</b> It was Q ${BW.q} (about ${oct(BW.q)} octaves wide).`+(ok?'':' You chose Q '+p+'.')+msg;$('bn2').hidden=false;bwStat();ui();draw()};
 $('bn2').onclick=()=>mode=='term'?newTM():newBW();
 function tolUI(){const man=S.tm=='m',t=tol(),ts=$('ts');$('tv').textContent='±'+fo(t)+(t==1?' octave':' octaves');$('tma').classList.toggle('on',!man);$('tmm').classList.toggle('on',man);ts.disabled=!man;if(+ts.value!==t)ts.value=t;
-$('tn').innerHTML=(man?'Practice mode: your level, streak and accuracy are not affected.':`Set by your level (Level ${S.lv}). It tightens as you improve.`)+`<br>At 1 kHz that means ${fmt(1000/Math.pow(2,t))} to ${fmt(1000*Math.pow(2,t))}.`}
+$('tn').innerHTML=(man?'Practice mode: your level, streak and accuracy are not affected.':`Set by your level (Level ${mode=='fb'?(S.fl||1):S.lv}). It tightens as you improve.`)+`<br>At 1 kHz that means ${fmt(1000/Math.pow(2,t))} to ${fmt(1000*Math.pow(2,t))}.`}
 $('tma').onclick=()=>{S.tm='a';save();ui();draw()};
 $('tmm').onclick=()=>{if(S.tm!='m'){S.tv=Math.min(2,Math.max(.1,Math.round(tol()*20)/20));S.tm='m'}save();ui();draw()};
 $('ts').oninput=e=>{S.tv=+e.target.value;S.tm='m';save();ui();draw()};
+/* feedback simulator */
+let FB=null,osc=null;
+function stopTone(){if(osc){try{osc.stop()}catch(e){}osc=null}}
+function playTone(){if(!FB)return;AC.resume();stopTone();stop();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,db=Math.max(0,Math.min(10,6*Math.log2(250/FB.f))),a=.12*Math.pow(10,db/20);
+o.type='sine';o.frequency.value=FB.f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.04);g.gain.setValueAtTime(a,t+1.8);g.gain.linearRampToValueAtTime(0,t+2);
+o.connect(g);g.connect(mg);o.start(t);o.stop(t+2.05);osc=o;$('ft').classList.add('on');o.onended=()=>{if(osc===o)osc=null;if(!osc)$('ft').classList.remove('on')}}
+const fbStat=()=>{$('fs').textContent='Level '+(S.fl||1)+'/10 · streak '+(S.fs||0)+'/3 · '+(S.fn?Math.round(S.fk/S.fn*100)+'% over '+rd(S.fn):'no rounds yet')};
+function fbUI(){const g=$('fgo');$('fe').textContent=gx?'≈ '+fmt(gx):'–';g.textContent=rev?'Next round':'Submit estimate';g.disabled=!rev&&gx==null}
+function newFB(){stop();stopTone();FB={f:Math.exp(rnd(Math.log(S.fr[0]),Math.log(S.fr[1]))),g:0,q:1};gx=null;rev=false;ab='B';$('ff').innerHTML='';fbStat();applyEQ();ui();draw();playTone()}
+function fbSubmit(){if(rev||!FB||gx==null)return;const T=tol(),d=Math.abs(Math.log2(gx/FB.f)),ok=d<=T+1e-9,man=S.tm=='m';rev=true;let msg='';
+if(!man){S.fn=(S.fn||0)+1;const L=S.fl||1;if(ok){S.fk=(S.fk||0)+1;S.fs=(S.fs||0)+1;S.fm=0;if(S.fs>=3&&L<10){S.fl=L+1;S.fs=0;msg=' Level up: now level '+S.fl+'.'}}else{S.fs=0;S.fm=(S.fm||0)+1;if(S.fm>=2&&L>1){S.fl=L-1;S.fm=0;msg=' Moving to level '+S.fl+' for a little extra practice.'}}save()}
+if(ok)cheer(msg.includes('Level up'));
+$('ff').innerHTML=`<b class="${ok?'ok':'nt'}">${ok?'Correct!':'Good try.'}</b> It was ${fmt(FB.f)}. You said ${fmt(gx)}, ${d.toFixed(2)} octaves away (tolerance ±${fo(T)}).`+msg;fbStat();ui();draw()}
+function nud(d){if(rev||!FB)return;gx=Math.max(FMIN,Math.min(FMAX,(gx||Math.sqrt(S.fr[0]*S.fr[1]))*Math.pow(2,d/3)));ui();draw()}
+$('ft').onclick=playTone;$('fgo').onclick=()=>rev?newFB():fbSubmit();$('fl1').onclick=()=>nud(-1);$('fl2').onclick=()=>nud(1);
 /* cheer */
 function cheer(big){const g=$('gc');g.classList.remove('win','up');void g.offsetWidth;g.classList.add('win');if(big)g.classList.add('up');clearTimeout(cheer.t);cheer.t=setTimeout(()=>g.classList.remove('win','up'),big?1200:800)}
 /* terms */
 let TM=null;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-const tmStat=()=>{$('bt').textContent='Terms quiz · '+(S.tn?Math.round(S.tk/S.tn*100)+'% over '+S.tn+' rounds':'no rounds yet')};
+const tmStat=()=>{$('bt').textContent='Terms quiz · '+(S.tn?Math.round(S.tk/S.tn*100)+'% over '+rd(S.tn):'no rounds yet')};
 function newTM(){let f,g,m=[];for(let i=0;i<60&&!m.length;i++){f=Math.exp(rnd(Math.log(S.fr[0]),Math.log(S.fr[1])));g=(Math.random()<.5?1:-1)*rnd(4,12);m=ent(f,g)}
 rev=false;ab='B';$('bf').innerHTML='';$('bn2').hidden=true;
 if(!m.length){TM=null;$('bq').textContent='No terms cover this range. Add some in the Labels tab.';$('bo').innerHTML='';tmStat();applyEQ();ui();draw();return}
@@ -289,20 +315,20 @@ if(TR()){const a=X(S.fr[0]),b=X(S.fr[1]),my=(TOP+H)/2;cx.fillStyle=c('--bg');cx.
 [[a,0],[b,1]].forEach(([x,i])=>{const on=hb==i||dragB===i;cx.strokeStyle=c('--ac');cx.lineWidth=on?3:2;cx.beginPath();cx.moveTo(x,TOP);cx.lineTo(x,H);cx.stroke();
 cx.fillStyle=c('--ac');cx.beginPath();cx.roundRect(x-(on?9:7),my-18,on?18:14,36,7);cx.fill();cx.strokeStyle=c('--acx');cx.lineWidth=1.5;[-5,0,5].forEach(d=>{cx.beginPath();cx.moveTo(x-3,my+d);cx.lineTo(x+3,my+d);cx.stroke()});
 cx.fillStyle=c('--ac');cx.textAlign=i?'right':'left';cx.fillText(fmt(S.fr[i]),x+(i?-12:12),TOP+16)})}
-if(mode=='train'&&rev&&TQ){const t=tol(),a=Math.max(0,X(TQ.f*Math.pow(2,-t))),b=Math.min(W,X(TQ.f*Math.pow(2,t)));cx.fillStyle=c('--ok');cx.globalAlpha=.13;cx.fillRect(a,TOP,b-a,H-TOP);cx.globalAlpha=1;cx.textAlign='center';cx.fillText('±'+fo(t)+' oct',X(TQ.f),TOP+34)}
+const tq0=mode=='fb'?FB:mode=='train'?TQ:null;if(tq0&&rev){const t=tol(),a=Math.max(0,X(tq0.f*Math.pow(2,-t))),b=Math.min(W,X(tq0.f*Math.pow(2,t)));cx.fillStyle=c('--ok');cx.globalAlpha=.13;cx.fillRect(a,TOP,b-a,H-TOP);cx.globalAlpha=1;cx.textAlign='center';cx.fillText('±'+fo(t)+' oct',X(tq0.f),TOP+34);if(mode=='fb'){cx.strokeStyle=c('--ok');cx.lineWidth=2.5;cx.setLineDash([]);cx.beginPath();cx.moveTo(X(tq0.f),TOP);cx.lineTo(X(tq0.f),H);cx.stroke();cx.fillText(fmt(tq0.f),Math.max(34,Math.min(W-34,X(tq0.f))),TOP+66)}}
 const q=act();
-if(gx){const ok=rev&&q?Math.abs(Math.log2(gx/q.f))<=tol():null;cx.setLineDash([4,4]);cx.strokeStyle=rev?(ok?c('--ok'):c('--mu')):c('--tx');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(gx),TOP);cx.lineTo(X(gx),H);cx.stroke();cx.setLineDash([])}
+if(gx){const ok=rev&&q?Math.abs(Math.log2(gx/q.f))<=tol():null;cx.setLineDash([4,4]);cx.strokeStyle=rev?(ok?c('--ok'):c('--mu')):c('--tx');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(gx),TOP);cx.lineTo(X(gx),H);cx.stroke();cx.setLineDash([]);if(mode=='fb'){cx.fillStyle=cx.strokeStyle;cx.textAlign='center';cx.fillText(fmt(gx),Math.max(34,Math.min(W-34,X(gx))),TOP+50)}}
 if(q&&(rev||mode=='learn'))curve(q,c('--bl'),2.5);if(mode=='learn'&&LN)handle();else $('qf').hidden=true;
 if(mode=='bw'&&BW){cx.setLineDash([4,4]);cx.strokeStyle=c('--tx');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(BW.f),TOP);cx.lineTo(X(BW.f),H);cx.stroke();cx.setLineDash([]);if(rev&&BW.pk!=BW.q){cx.setLineDash([5,4]);curve({f:BW.f,g:BW.g,q:BW.pk},c('--tx'),1.5);cx.setLineDash([])}}}
-function pick(f){if(mode=='train'&&!rev&&LV[S.lv].gr){gx=f;cs=catOf(f);ui();draw()}}
-const TR=()=>mode=='train'||mode=='bw'||mode=='term';
+function pick(f){if(mode=='train'&&!rev&&LV[S.lv].gr){gx=f;cs=catOf(f);ui();draw()}else if(mode=='fb'&&!rev){gx=f;ui();draw()}}
+const TR=()=>mode=='train'||mode=='bw'||mode=='term'||mode=='fb';
 const cc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const PT=new Map();let gest=null,pin=null,hb=-1,dragB=null,hov=false,off={x:0,y:0},tp=null,rch=false;
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-const hitB=x=>{if(!TR())return -1;const d=S.fr.map(f=>Math.abs(X(f)-x)),i=d[0]<=d[1]?0:1;return d[i]<=16?i:-1};
+const hitB=(x,y)=>{if(!TR())return -1;const d=S.fr.map(f=>Math.abs(X(f)-x)),i=d[0]<=d[1]?0:1;return d[i]<=(Math.abs(y-(TOP+H)/2)<=30?18:6)?i:-1};
 const hitH=(p,r=18)=>mode=='learn'&&!!LN&&Math.hypot(X(LN.f)-p.x,Y(LN.g)-p.y)<=r;
 const spread=()=>{const[a,b]=[...PT.values()];return Math.max(40,Math.hypot(a.x-b.x,a.y-b.y))};
-function refreshQ(){if(mode=='train')newQ();else if(mode=='bw')newBW();else if(mode=='term')newTM()}
+function refreshQ(){if(mode=='train')newQ();else if(mode=='bw')newBW();else if(mode=='term')newTM();else if(mode=='fb')newFB()}
 function rangeUI(){$('rb').hidden=!TR();$('rl').textContent='Training range: '+fmt(S.fr[0])+' – '+fmt(S.fr[1])}
 function setB(i,x){const f=F(x);let[a,b]=S.fr;if(i==0)a=Math.max(FMIN,Math.min(f,b/2));else b=Math.min(FMAX,Math.max(f,a*2));const o=S.fr.join();S.fr=[Math.round(a),Math.round(b)];if(S.fr.join()!=o)rch=true;save();rangeUI();ui();draw()}
 function setLN(){applyEQ();$('lg').value=LN.g;$('lgv').textContent=(LN.g>0?'+':'')+LN.g.toFixed(1)+' dB';$('lq').value=LN.q;$('lqv').textContent=LN.q.toFixed(2);ab='B';ui();draw()}
@@ -313,12 +339,12 @@ const f=$('qf');f.hidden=false;const w=f.offsetWidth||190;f.style.left=cv.offset
 if(+$('qs').value!==LN.q)$('qs').value=LN.q;$('qv').textContent='Q '+LN.q.toFixed(2)}
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=pos(e);PT.set(e.pointerId,p);
 if(PT.size>1){pin=mode=='learn'&&LN?{d:spread(),q:LN.q}:null;gest='pin';dragB=null;return}
-const i=hitB(p.x);if(i>=0){dragB=i;gest='b';draw();return}
+const i=hitB(p.x,p.y);if(i>=0){dragB=i;gest='b';draw();return}
 if(mode=='learn'){const near=hitH(p,e.pointerType=='touch'?32:18);if(near){off={x:X(LN.f)-p.x,y:Y(LN.g)-p.y};gest='ln';cv.style.cursor='grabbing';lnAt(p)}else if(e.pointerType=='touch'){gest='tp';tp=p}else{off={x:0,y:0};gest='ln';cv.style.cursor='grabbing';lnAt(p)}}else{gest='pick';pick(F(p.x))}});
 cv.addEventListener('pointermove',e=>{const p=pos(e);if(PT.has(e.pointerId))PT.set(e.pointerId,p);
 if(gest=='pin'){if(pin&&PT.size>1)setQ(pin.q*pin.d/spread());return}
 if(gest=='tp'){if(Math.hypot(p.x-tp.x,p.y-tp.y)>8){off={x:0,y:0};gest='ln';lnAt(p)}return}if(gest=='b'){setB(dragB,p.x);return}if(gest=='ln'){lnAt(p);return}if(gest=='pick'){pick(F(p.x));return}
-const h=hitB(p.x),hh=hitH(p);if(h!=hb||hh!=hov){hb=h;hov=hh;cv.style.cursor=h>=0?'ew-resize':hh?'grab':'crosshair';draw()}});
+const h=hitB(p.x,p.y),hh=hitH(p);if(h!=hb||hh!=hov){hb=h;hov=hh;cv.style.cursor=h>=0?'ew-resize':hh?'grab':'crosshair';draw()}});
 const up=e=>{PT.delete(e.pointerId);if(!PT.size){const g=gest;if(g=='tp'&&tp){off={x:0,y:0};lnAt(tp)}gest=null;pin=null;dragB=null;cv.style.cursor='crosshair';if(g=='pick')maybeSubmit();if(g=='b'&&rch){rch=false;refreshQ()}draw()}else if(PT.size==1&&gest=='pin'){pin=null;gest='x'}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{if(hb!=-1||hov){hb=-1;hov=false;draw()}});
@@ -329,11 +355,11 @@ $('rr').onclick=()=>{S.fr=[FMIN,FMAX];save();rangeUI();refreshQ()};
 /* ui */
 $('cats').innerHTML=CATS.map((k,i)=>`<button class="seg" data-i="${i}">${k.n}<small>${fmt(k.lo)}–${fmt(k.hi)}</small></button>`).join('');
 function ui(){const L=LV[S.lv];$('sl').textContent=S.lv;$('ss').textContent=S.st;$('sa').textContent=S.tot?Math.round(S.ok/S.tot*100)+'%':'–';
-$('pp').textContent=loading?'Loading…':playing?'Stop':'Play';$('rf').classList.toggle('on',key=='file'&&!!bufs.file);$('a1').classList.toggle('on',ab=='A');$('a2').classList.toggle('on',ab=='B');
+$('pp').textContent=mode=='fb'?'Play tone':loading?'Loading…':playing?'Stop':'Play';$('rf').classList.toggle('on',key=='file'&&!!bufs.file);$('a1').classList.toggle('on',ab=='A');$('a2').classList.toggle('on',ab=='B');
 $('d1').classList.toggle('on',dir==1);$('d2').classList.toggle('on',dir==-1);
 document.querySelectorAll('#cats .seg').forEach(b=>{b.classList.toggle('on',+b.dataset.i===cs);b.classList.toggle('dim',!ovl(CATS[+b.dataset.i]))});
-$('go').textContent=rev?'Next round':'Submit answer';$('go').hidden=false;tolUI();
-$('hint').textContent=mode=='bw'?(rev?'Solid line is the real width. Dashed is your guess.':'The dashed line marks the centre frequency. Use A/B and judge how wide the change is.'):mode=='term'?(rev?'Solid curve is the real EQ. Matching terms are marked along the bottom.':'Listen with A/B, then choose the description that fits.'):mode=='labels'?'Terms are matched to the frequency, gain and boost or cut of each EQ.':mode=='learn'?(LN?`${fmt(LN.f)} · ${LN.g>0?'+':''}${LN.g.toFixed(1)} dB · Q ${LN.q.toFixed(2)} · ${CATS[catOf(LN.f)].n}${lab(LN.f,LN.g).length?': '+lab(LN.f,LN.g).join(' / '):''}. Drag the dot to move it; pinch or scroll to change the width.`:''):rev?'Green curve is the real EQ. Use A/B to hear it again.':L.gr?`Level ${S.lv}: pick boost or cut, then tap or drag on the graph. Release to lock in, or press Submit. Target within ±${fo(tol())} octaves.`:`Level ${S.lv}: pick boost or cut and a band. It submits once both are chosen, or press Submit. The graph unlocks at level 4.`}
+$('go').textContent=rev?'Next round':'Submit answer';$('go').hidden=false;tolUI();fbUI();
+$('hint').textContent=mode=='fb'?(rev?'Green marks the real frequency and your tolerance.':'Listen, then tap or drag on the spectrum to place your estimate. Nudge it with the arrows, then submit.'):mode=='bw'?(rev?'Solid line is the real width. Dashed is your guess.':'The dashed line marks the centre frequency. Use A/B and judge how wide the change is.'):mode=='term'?(rev?'Solid curve is the real EQ. Matching terms are marked along the bottom.':'Listen with A/B, then choose the description that fits.'):mode=='labels'?'Terms are matched to the frequency, gain and boost or cut of each EQ.':mode=='learn'?(LN?`${fmt(LN.f)} · ${LN.g>0?'+':''}${LN.g.toFixed(1)} dB · Q ${LN.q.toFixed(2)} · ${CATS[catOf(LN.f)].n}${lab(LN.f,LN.g).length?': '+lab(LN.f,LN.g).join(' / '):''}. Drag the dot to move it; pinch or scroll to change the width.`:''):rev?'Green curve is the real EQ. Use A/B to hear it again.':L.gr?`Level ${S.lv}: pick boost or cut, then tap or drag on the graph. Release to lock in, or press Submit. Target within ±${fo(tol())} octaves.`:`Level ${S.lv}: pick boost or cut and a band. It submits once both are chosen, or press Submit. The graph unlocks at level 4.`}
 function submit(){const L=LV[S.lv],c=TQ;
 if(dir==null||cs==null){$('fb').innerHTML='<span class="nt">Pick boost or cut, and a band.</span>';return}
 if(L.gr&&gx==null){$('fb').innerHTML='<span class="nt">Tap the graph to mark the frequency.</span>';return}
@@ -345,12 +371,12 @@ save();if(good)cheer(msg.includes('Level up'));const k=CATS[catOf(c.f)];
 $('fb').innerHTML=`<b class="${good?'ok':'nt'}">${good?'Correct!':'Good try.'}</b> It was a ${Math.abs(c.g).toFixed(0)} dB ${c.g>0?'boost':'cut'} at ${fmt(c.f)} (${k.n}${lab(c.f,c.g).length?', '+lab(c.f,c.g).join(' / '):''}, Q ${c.q}).`+
 (gx?` You marked ${fmt(gx)}, ${dist.toFixed(2)} octaves away.`:'')+(L.gr||okC?'':good?` Close enough: it sits within ±${fo(T)} octaves of ${CATS[cs].n}.`:` You chose ${CATS[cs].n}.`)+msg;
 ui();draw()}
-function setMode(m){mode=m;$('train').hidden=m!='train';$('learn').hidden=m!='learn';$('labels').hidden=m!='labels';$('stats').hidden=m!='stats';$('bw').hidden=m!='bw'&&m!='term';$('tol').hidden=m!='train'&&m!='term';
-Object.entries({train:'t1',learn:'t2',labels:'t3',stats:'t4',bw:'t5',term:'t6'}).forEach(([n,id])=>$(id).classList.toggle('on',m==n));
-gx=null;gest=null;PT.clear();if(m=='learn'){cs=null;LN=LN||{f:1000,g:6,q:1.4}}else if(m=='train'){dir=cs=null;rev=false;newQ()}else if(m=='bw')newBW();else if(m=='term')newTM();
+function setMode(m){mode=m;if(m!='fb')stopTone();$('train').hidden=m!='train';$('learn').hidden=m!='learn';$('labels').hidden=m!='labels';$('stats').hidden=m!='stats';$('bw').hidden=m!='bw'&&m!='term';$('tol').hidden=m!='train'&&m!='term'&&m!='fb';$('fbp').hidden=m!='fb';$('cmp').hidden=m=='fb';
+Object.entries({train:'t1',learn:'t2',labels:'t3',stats:'t4',bw:'t5',term:'t6',fb:'t7'}).forEach(([n,id])=>$(id).classList.toggle('on',m==n));
+gx=null;gest=null;PT.clear();if(m=='learn'){cs=null;LN=LN||{f:1000,g:6,q:1.4}}else if(m=='train'){dir=cs=null;rev=false;newQ()}else if(m=='bw')newBW();else if(m=='term')newTM();else if(m=='fb')newFB();
 if(m=='labels')renderLabels();if(m=='stats')renderStats();rangeUI();if(m=='learn')setLN();else{applyEQ();ui();draw()}}
 
-$('pp').onclick=()=>playing?stop():play();
+$('pp').onclick=()=>mode=='fb'?playTone():playing?stop():play();
 $('src').onchange=e=>{key=e.target.value;if(key.startsWith('lib:')&&!bufs[key]){useLib(key);return}if(playing)play();ui()};
 $('rf').onclick=()=>$('fi').click();
 $('fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{bufs.file=await dec(await f.arrayBuffer());key='file';const o=$('src').querySelector('option[value=file]');o.hidden=false;o.textContent='Your upload · '+f.name.slice(0,26);$('src').value='file';$('uf').textContent=f.name.replace(/\.[^.]+$/,'').slice(0,18);e.target.value='';play()}catch(x){$('hint').textContent='Could not decode that file. Try an MP3, WAV or M4A.'}};
@@ -360,7 +386,7 @@ $('a1').onclick=()=>{ab='A';applyEQ();ui()};$('a2').onclick=()=>{ab='B';applyEQ(
 $('d1').onclick=()=>{if(!rev){dir=1;ui();maybeSubmit()}};$('d2').onclick=()=>{if(!rev){dir=-1;ui();maybeSubmit()}};
 $('cats').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!rev&&mode=='train'){cs=+b.dataset.i;ui();maybeSubmit()}};
 $('go').onclick=()=>rev?newQ():submit();
-$('t1').onclick=()=>setMode('train');$('t2').onclick=()=>setMode('learn');$('t3').onclick=()=>setMode('labels');$('t4').onclick=()=>setMode('stats');$('t5').onclick=()=>setMode('bw');$('t6').onclick=()=>setMode('term');
+$('t1').onclick=()=>setMode('train');$('t2').onclick=()=>setMode('learn');$('t3').onclick=()=>setMode('labels');$('t4').onclick=()=>setMode('stats');$('t5').onclick=()=>setMode('bw');$('t6').onclick=()=>setMode('term');$('t7').onclick=()=>setMode('fb');
 $('la').onclick=()=>{const n=$('ln').value.trim().slice(0,20),lo=+$('lo').value,hi=+$('hi').value;if(!n||!(lo>=20)||!(hi<=20000)||lo>=hi){$('lerr').textContent='Enter a name and a range between 20 Hz and 20000 Hz.';return}$('lerr').textContent='';S.cu.push({n,lo,hi,a:+$('lac').value});$('ln').value=$('lo').value=$('hi').value='';save();renderLabels();draw()};
 $('ll').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.cu.splice(+b.dataset.x,1);save();renderLabels();draw()}};
 $('lp').onclick=()=>{PRE.forEach(addPre);save();renderLabels();draw()};
